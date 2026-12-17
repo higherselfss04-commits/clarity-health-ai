@@ -30,3 +30,23 @@
 .lab-choices button:disabled{opacity:.65;cursor:default}
 .lab-feedback{max-width:650px;min-height:45px;margin:14px auto 8px;color:var(--teal);font-size:14px;font-weight:650}
 @media(max-width:600px){.word-lab{padding:20px 14px}.lab-word{font-size:23px}}
+
+
+/* Pronunciation and speaking practice */
+.speaking-lab{margin:30px 0;padding:26px;border:1px solid #cbdcf2;border-radius:15px;background:linear-gradient(145deg,#eef5ff,#fff)}
+.speaking-lab h3,.communication-practice h3{margin:0;color:var(--ink);font-size:23px}
+.speaking-intro,.communication-practice>p{margin:8px 0 19px;color:var(--muted);font-size:14px}
+.pronunciation-card{display:grid;grid-template-columns:1fr auto;gap:5px 16px;margin:13px 0;padding:17px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.pronunciation-card h4{grid-column:1;margin:0;color:var(--ink);font-size:19px}
+.syllable-guide{grid-column:1;margin:0;color:var(--teal);font-size:15px;font-weight:800;letter-spacing:.6px}
+.stress-guide,.pronunciation-meaning{grid-column:1;margin:0;color:var(--muted);font-size:13px}
+.listen-button{grid-column:2;grid-row:1 / span 3;align-self:center;padding:10px 15px;border:0;border-radius:9px;background:var(--teal);color:#fff;font:inherit;font-weight:750;cursor:pointer}
+.listen-button:hover{background:#205596}
+.practice-sentence{grid-column:1 / -1;margin:7px 0 0;padding:10px 12px;border-radius:8px;background:#edf4fc;color:var(--ink);font-size:13px}
+.practised-check{grid-column:1 / -1;display:flex;align-items:center;gap:8px;margin-top:5px;color:var(--muted);font-size:13px;cursor:pointer}
+.practised-check input{width:16px;height:16px;accent-color:var(--teal)}
+.sound-status{min-height:22px;margin:12px 0 0;color:var(--teal);font-size:13px;font-weight:700}
+.communication-practice{margin:25px 0;padding:23px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.communication-practice ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding:0;list-style:none}
+.communication-practice li{padding:13px;border-radius:9px;background:#edf4fc;color:var(--ink);font-size:14px;font-weight:650}
+@media(max-width:600px){.speaking-lab{padding:20px 14px}.pronunciation-card{grid-template-columns:1fr}.pronunciation-card h4,.syllable-guide,.stress-guide,.pronunciation-meaning,.practice-sentence,.practised-check{grid-column:1}.listen-button{grid-column:1;grid-row:auto;justify-self:start;margin-top:7px}}
