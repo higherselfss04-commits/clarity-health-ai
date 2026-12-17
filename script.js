@@ -26,21 +26,24 @@ const lessons={
     ]
   },
   wordparts:{
-    title:"Medical terminology basics: how words are built",
-    intro:"Medical terminology becomes easier when you learn to recognize the building blocks. A medical word may contain a prefix, a word root, a combining vowel, and a suffix. Each part contributes a clue to the complete meaning.",
-    sections:[
-      {title:"1. The word root: the central meaning",text:"The root is the core part of a medical word. It usually identifies a body part, organ, tissue, or system.",examples:[["cardi","heart"],["gastr","stomach"],["neur","nerve"],["nephr","kidney"],["dermat","skin"],["oste","bone"],["hepat","liver"],["pulmon","lung"]]},
-      {title:"2. The prefix: a clue at the beginning",text:"A prefix is placed before the root. It can describe location, number, time, or amount. Not every medical word has a prefix.",examples:[["hyper-","high, excessive, or above normal"],["hypo-","low, below, or deficient"],["brady-","slow"],["tachy-","fast"],["peri-","around"],["sub-","under or below"]]},
-      {title:"3. The suffix: a clue at the end",text:"A suffix is placed after the root or combining form. It often tells us about a condition, disease, procedure, or specialty.",examples:[["-itis","inflammation"],["-logy","study of"],["-algia","pain"],["-ectomy","surgical removal"],["-osis","condition or abnormal state"],["-emia","blood condition"]]},
-      {title:"4. The combining vowel: the connector",text:"A combining vowel, most often o, joins a root to another word part when needed. It makes the term easier to pronounce. The root plus its combining vowel is called a combining form.",examples:[["cardi + o","cardi/o"],["gastr + o","gastr/o"],["neur + o","neur/o"],["nephr + o","nephr/o"]]},
-      {title:"5. Put the clues together",text:"Read the word parts and combine their meanings. The order and spelling rules help the word flow naturally.",examples:[["gastr + -itis","gastritis = inflammation of the stomach"],["cardi/o + -logy","cardiology = study of the heart"],["neur/o + -logy","neurology = study of the nervous system"],["hyper- + tension","hypertension = high blood pressure"]]}
+    title:"Medical terminology basics: learn one word at a time",
+    intro:"Work through each word at your own pace. Study the word parts, listen to the pronunciation, and practise using it. Confirm when you are ready to continue.",
+    words:[
+      {word:"gastritis",say:"gas · TRY · tis",stress:"Stress the middle syllable: TRY.",meaning:"Inflammation of the stomach.",parts:[["gastr","word root — stomach"],["-itis","suffix — inflammation"]],build:"gastr + -itis → gastritis",note:"The suffix -itis begins with a vowel, so the combining vowel o is not used here.",sentence:"The report describes gastritis."},
+      {word:"cardiology",say:"kar · dee · OL · uh · jee",stress:"The strongest stress is on OL.",meaning:"The study of the heart.",parts:[["cardi/o","combining form — heart"],["-logy","suffix — study of"]],build:"cardi/o + -logy → cardiology",note:"The suffix -logy begins with a consonant, so the combining vowel o is retained.",sentence:"She is studying cardiology."},
+      {word:"neuralgia",say:"noor · AL · juh",stress:"Stress the middle syllable: AL.",meaning:"Pain that occurs along the course of a nerve.",parts:[["neur","word root — nerve"],["-algia","suffix — pain"]],build:"neur + -algia → neuralgia",note:"The suffix -algia tells us that the term relates to pain.",sentence:"The patient reports neuralgia."},
+      {word:"hypoglycemia",say:"hy · poh · gly · SEE · mee · uh",stress:"Stress the syllable SEE.",meaning:"A blood glucose level that is lower than normal.",parts:[["hypo-","prefix — low or below"],["glyc","word root — sugar"],["-emia","suffix — blood condition"]],build:"hypo- + glyc + -emia → hypoglycemia",note:"The prefix changes the meaning by telling us the level is low.",sentence:"The care team is monitoring the patient's blood glucose."},
+      {word:"bradycardia",say:"bray · dih · KAR · dee · uh",stress:"Stress the syllable KAR.",meaning:"A slower-than-normal heart rate.",parts:[["brady-","prefix — slow"],["cardi","word root — heart"],["-ia","suffix — condition"]],build:"brady- + cardi + -ia → bradycardia",note:"A prefix can describe the speed or state associated with the root.",sentence:"The monitor shows bradycardia."},
+      {word:"tachycardia",say:"tak · ih · KAR · dee · uh",stress:"Stress the syllable KAR.",meaning:"A faster-than-normal heart rate.",parts:[["tachy-","prefix — fast"],["cardi","word root — heart"],["-ia","suffix — condition"]],build:"tachy- + cardi + -ia → tachycardia",note:"Compare brady- (slow) with tachy- (fast). The prefix changes the meaning.",sentence:"The monitor shows tachycardia."},
+      {word:"nephrology",say:"neh · FROL · uh · jee",stress:"Stress the syllable FROL.",meaning:"The medical specialty concerned with the kidneys.",parts:[["nephr/o","combining form — kidney"],["-logy","suffix — study of"]],build:"nephr/o + -logy → nephrology",note:"The combining vowel o is retained before the consonant l in -logy.",sentence:"Nephrology focuses on kidney health."},
+      {word:"nephrectomy",say:"neh · FREK · tuh · mee",stress:"Stress the syllable FREK.",meaning:"Surgical removal of a kidney.",parts:[["nephr","word root — kidney"],["-ectomy","suffix — surgical removal"]],build:"nephr + -ectomy → nephrectomy",note:"The suffix -ectomy names a surgical removal procedure.",sentence:"The term nephrectomy refers to surgical removal of a kidney."}
     ],
     questions:[
-      {q:"In the word gastritis, what does the root gastr mean?",options:["Heart","Stomach","Nerve"],answer:"Stomach",why:"Correct! Gastr is the root meaning stomach."},
-      {q:"What is a prefix?",options:["A word part at the beginning","A word part at the end","A vowel connecting word parts"],answer:"A word part at the beginning",why:"Exactly. A prefix comes before the root and adds a clue to the meaning."},
-      {q:"What does the suffix -itis mean?",options:["Study of","Pain","Inflammation"],answer:"Inflammation",why:"Correct. The suffix -itis means inflammation."},
-      {q:"What is the combining form of neur?",options:["neur/o","neuro-itis","-logy"],answer:"neur/o",why:"Yes. A combining form is a root plus its combining vowel: neur/o."},
-      {q:"Why is the o dropped in gastr + -itis = gastritis?",options:["The suffix begins with a vowel","The root has no meaning","All combining vowels are always removed"],answer:"The suffix begins with a vowel",why:"Well done. The combining vowel is usually dropped before a suffix that begins with a vowel, such as -itis. It is usually kept before a consonant-starting suffix, as in cardi/o + -logy = cardiology."}
+      {q:"In gastritis, what does the root gastr mean?",options:["Heart","Stomach","Nerve"],answer:"Stomach",why:"Correct. Gastr is the root meaning stomach."},
+      {q:"Which prefix means fast?",options:["brady-","hypo-","tachy-"],answer:"tachy-",why:"Exactly. Tachy- means fast; brady- means slow."},
+      {q:"What does the suffix -ectomy mean?",options:["Pain","Surgical removal","Study of"],answer:"Surgical removal",why:"Correct. -ectomy means surgical removal."},
+      {q:"When is the combining vowel o usually retained?",options:["Before a consonant-starting suffix","Before every vowel","It is never retained"],answer:"Before a consonant-starting suffix",why:"Right. It is usually retained before a consonant-starting suffix, as in cardi/o + -logy."},
+      {q:"What does hypoglycemia describe?",options:["High blood pressure","Low blood glucose","Nerve pain"],answer:"Low blood glucose",why:"Well done. hypo- means low, glyc refers to sugar, and -emia refers to a blood condition."}
     ]
   }
 };
@@ -53,185 +56,183 @@ document.querySelectorAll("[data-lesson]").forEach(button=>{
     document.getElementById("lesson-intro").textContent=lesson.intro;
     const content=document.getElementById("lesson-content");
     content.replaceChildren();
+    const quiz=document.querySelector(".quiz");
+    const questionArea=document.getElementById("quiz-question");
+    const optionsArea=document.getElementById("quiz-options");
+    const feedback=document.getElementById("quiz-feedback");
 
-    if(lesson.sections){
-      lesson.sections.forEach(section=>{
-        const block=document.createElement("section");
-        block.className="teaching-section";
-        const heading=document.createElement("h3");
-        heading.textContent=section.title;
-        const paragraph=document.createElement("p");
-        paragraph.textContent=section.text;
-        block.append(heading,paragraph);
-        const grid=document.createElement("div");
-        grid.className="example-grid";
-        section.examples.forEach(([term,meaning])=>{
-          const example=document.createElement("div");
-          example.className="example-chip";
-          const termText=document.createElement("strong");
-          termText.textContent=term;
-          const meaningText=document.createElement("span");
-          meaningText.textContent=meaning;
-          example.append(termText,meaningText);
-          grid.appendChild(example);
-        });
-        block.appendChild(grid);
-        content.appendChild(block);
-      });
+    if(lesson.words){
+      let current=0;
+      const journey=document.createElement("section");
+      journey.className="word-journey";
+      const progressLine=document.createElement("div");
+      progressLine.className="journey-progress";
+      const progressText=document.createElement("p");
+      progressText.className="journey-progress-text";
+      const progressTrack=document.createElement("div");
+      progressTrack.className="journey-progress-track";
+      const progressFill=document.createElement("span");
+      progressTrack.appendChild(progressFill);
+      const wordCard=document.createElement("article");
+      wordCard.className="journey-word-card";
+      journey.append(progressText,progressTrack,wordCard);
+      content.appendChild(journey);
 
-      const lab=document.createElement("section");
-      lab.className="word-lab";
-      lab.setAttribute("aria-labelledby","word-lab-title");
-      const labTag=document.createElement("p");
-      labTag.className="lesson-tag";
-      labTag.textContent="INTERACTIVE WORD PLAYGROUND";
-      const labTitle=document.createElement("h3");
-      labTitle.id="word-lab-title";
-      labTitle.textContent="Play with the word parts";
-      const labIntro=document.createElement("p");
-      labIntro.textContent="Look at each medical term, find the word part that answers the clue, and see how the pieces create meaning.";
-      const labWord=document.createElement("div");
-      labWord.className="lab-word";
-      const labPrompt=document.createElement("p");
-      labPrompt.className="lab-prompt";
-      const labChoices=document.createElement("div");
-      labChoices.className="lab-choices";
-      const labFeedback=document.createElement("p");
-      labFeedback.className="lab-feedback";
-      labFeedback.setAttribute("aria-live","polite");
-      const labNext=document.createElement("button");
-      labNext.type="button";
-      labNext.className="next-question";
-      labNext.textContent="Next word →";
-      labNext.hidden=true;
-      const activities=[
-        {word:"hypoglycemia",parts:"hypo- + glyc + -emia",clue:"Which word part means sugar?",choices:["hypo-","glyc","-emia"],answer:"glyc",explain:"Exactly. glyc refers to sugar; hypo- means low, and -emia refers to a blood condition. Together, they describe a low blood glucose level."},
-        {word:"neuralgia",parts:"neur + -algia",clue:"Which word part means pain?",choices:["neur","-algia","-logy"],answer:"-algia",explain:"Correct. neur refers to a nerve, and -algia means pain. Neuralgia means nerve pain."},
-        {word:"nephrectomy",parts:"nephr + -ectomy",clue:"Which word part means kidney?",choices:["nephr","-ectomy","cardi"],answer:"nephr",explain:"That's right. nephr refers to the kidney, and -ectomy means surgical removal. Nephrectomy is the surgical removal of a kidney."}
-      ];
-      let labIndex=0;
-      function showLabActivity(){
-        const activity=activities[labIndex];
-        labWord.textContent=activity.word;
-        labPrompt.textContent=activity.clue;
-        labFeedback.textContent="";
-        labChoices.replaceChildren();
-        labNext.hidden=true;
-        activity.choices.forEach(choiceText=>{
-          const choice=document.createElement("button");
-          choice.type="button";
-          choice.textContent=choiceText;
-          choice.addEventListener("click",()=>{
-            if(choiceText===activity.answer){
-              labFeedback.textContent=activity.explain;
-              labChoices.querySelectorAll("button").forEach(button=>button.disabled=true);
-              labNext.textContent=labIndex===activities.length-1?"Start again ↻":"Next word →";
-              labNext.hidden=false;
-            }else{
-              labFeedback.textContent="Not quite. Think about the clue, then try again.";
-            }
-          });
-          labChoices.appendChild(choice);
-        });
-      }
-      labNext.addEventListener("click",()=>{
-        labIndex=(labIndex+1)%activities.length;
-        showLabActivity();
-      });
-      lab.append(labTag,labTitle,labIntro,labWord,labPrompt,labChoices,labFeedback,labNext);
-      content.appendChild(lab);
+      function showWord(){
+        const item=lesson.words[current];
+        progressText.textContent="WORD "+(current+1)+" OF "+lesson.words.length;
+        progressFill.style.width=((current+1)/lesson.words.length*100)+"%";
+        wordCard.replaceChildren();
 
-
-      // Listen, repeat, and use the terms in a sentence.
-      const speaking=document.createElement("section");
-      speaking.className="speaking-lab";
-      speaking.setAttribute("aria-labelledby","speaking-title");
-      const speakingTag=document.createElement("p");
-      speakingTag.className="lesson-tag";
-      speakingTag.textContent="PRONUNCIATION · LISTENING · SPEAKING";
-      const speakingTitle=document.createElement("h3");
-      speakingTitle.id="speaking-title";
-      speakingTitle.textContent="Hear it. Say it. Use it.";
-      const speakingIntro=document.createElement("p");
-      speakingIntro.className="speaking-intro";
-      speakingIntro.textContent="Choose Listen to hear the word spoken aloud by your browser. Then repeat it slowly, notice the stressed syllable, and practise the example sentence.";
-      speaking.append(speakingTag,speakingTitle,speakingIntro);
-      const soundStatus=document.createElement("p");
-      soundStatus.className="sound-status";
-      soundStatus.setAttribute("aria-live","polite");
-      const pronunciationWords=[
-        {word:"gastritis",parts:"gas · TRY · tis",stress:"Stress the middle syllable.",meaning:"Inflammation of the stomach.",sentence:"The report describes gastritis."},
-        {word:"hypoglycemia",parts:"hy · poh · gly · SEE · mee · uh",stress:"Stress the fourth syllable: SEE.",meaning:"A blood glucose level that is lower than normal.",sentence:"The patient has hypoglycemia."},
-        {word:"tachycardia",parts:"tak · ih · KAR · dee · uh",stress:"Stress the third syllable: KAR.",meaning:"A faster-than-normal heart rate.",sentence:"The monitor shows tachycardia."}
-      ];
-      pronunciationWords.forEach(item=>{
-        const card=document.createElement("article");
-        card.className="pronunciation-card";
-        const word=document.createElement("h4");
+        const heading=document.createElement("p");
+        heading.className="lesson-tag";
+        heading.textContent="LEARN THIS WORD";
+        const word=document.createElement("h3");
+        word.className="journey-word";
         word.textContent=item.word;
-        const syllables=document.createElement("p");
-        syllables.className="syllable-guide";
-        syllables.textContent=item.parts;
-        const stress=document.createElement("p");
-        stress.className="stress-guide";
-        stress.textContent=item.stress;
         const meaning=document.createElement("p");
-        meaning.className="pronunciation-meaning";
+        meaning.className="journey-meaning";
         meaning.textContent=item.meaning;
+        const buildTitle=document.createElement("h4");
+        buildTitle.textContent="Break the word into clues";
+        const parts=document.createElement("div");
+        parts.className="journey-parts";
+        item.parts.forEach(([part,definition])=>{
+          const chip=document.createElement("div");
+          chip.className="journey-part";
+          const term=document.createElement("strong");
+          term.textContent=part;
+          const detail=document.createElement("span");
+          detail.textContent=definition;
+          chip.append(term,detail);
+          parts.appendChild(chip);
+        });
+        const build=document.createElement("p");
+        build.className="journey-build";
+        build.textContent=item.build;
+        const note=document.createElement("p");
+        note.className="journey-note";
+        note.textContent=item.note;
+        const pronunciation=document.createElement("section");
+        pronunciation.className="journey-pronunciation";
+        const pronunciationTitle=document.createElement("h4");
+        pronunciationTitle.textContent="Listen and practise";
+        const syllables=document.createElement("p");
+        syllables.className="journey-syllables";
+        syllables.textContent=item.say;
+        const stress=document.createElement("p");
+        stress.textContent=item.stress;
         const listen=document.createElement("button");
         listen.type="button";
         listen.className="listen-button";
-        listen.textContent="▶ Listen";
-        listen.setAttribute("aria-label","Listen to "+item.word);
+        listen.textContent="▶ Listen to pronunciation";
+        const soundStatus=document.createElement("p");
+        soundStatus.className="sound-status";
         listen.addEventListener("click",()=>{
           if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
-            soundStatus.textContent="Audio playback is not supported in this browser. You can still use the syllable guide to practise.";
+            soundStatus.textContent="Audio is not supported in this browser. Use the syllable guide to practise.";
             return;
           }
           window.speechSynthesis.cancel();
           const utterance=new SpeechSynthesisUtterance(item.word);
           utterance.lang="en-CA";
           utterance.rate=0.82;
-          utterance.onstart=()=>{soundStatus.textContent="Playing "+item.word+"… Listen, then repeat it aloud.";};
-          utterance.onend=()=>{soundStatus.textContent="Your turn: repeat "+item.word+" aloud.";};
-          utterance.onerror=()=>{soundStatus.textContent="The browser could not play the audio. Check your device sound settings or try another browser.";};
+          utterance.onstart=()=>{soundStatus.textContent="Listen carefully, then repeat the word aloud.";};
+          utterance.onend=()=>{soundStatus.textContent="Your turn: say "+item.word+" aloud.";};
+          utterance.onerror=()=>{soundStatus.textContent="Audio could not play. Check your device sound or try another browser.";};
           window.speechSynthesis.speak(utterance);
         });
-        const sentence=document.createElement("p");
-        sentence.className="practice-sentence";
-        sentence.textContent="Try this sentence: “"+item.sentence+"”";
-        const practicedLabel=document.createElement("label");
-        practicedLabel.className="practised-check";
-        const practiced=document.createElement("input");
-        practiced.type="checkbox";
-        const practicedText=document.createElement("span");
-        practicedText.textContent="I listened and practised saying this word";
-        practicedLabel.append(practiced,practicedText);
-        card.append(word,syllables,stress,meaning,listen,sentence,practicedLabel);
-        speaking.appendChild(card);
-      });
-      speaking.appendChild(soundStatus);
-      content.appendChild(speaking);
+        pronunciation.append(pronunciationTitle,syllables,stress,listen,soundStatus);
+        const sentence=document.createElement("div");
+        sentence.className="journey-sentence";
+        const sentenceTitle=document.createElement("h4");
+        sentenceTitle.textContent="Use it in a sentence";
+        const sentenceText=document.createElement("p");
+        sentenceText.textContent="“"+item.sentence+"”";
+        sentence.append(sentenceTitle,sentenceText);
+        const practice=document.createElement("label");
+        practice.className="journey-check";
+        const check=document.createElement("input");
+        check.type="checkbox";
+        const checkText=document.createElement("span");
+        checkText.textContent="I understand this word and have practised saying it.";
+        practice.append(check,checkText);
+        const controls=document.createElement("div");
+        controls.className="journey-controls";
+        const previous=document.createElement("button");
+        previous.type="button";
+        previous.className="journey-previous";
+        previous.textContent="← Previous";
+        previous.disabled=current===0;
+        previous.addEventListener("click",()=>{current--;showWord();});
+        const next=document.createElement("button");
+        next.type="button";
+        next.className="journey-next";
+        next.textContent=current===lesson.words.length-1?"Finish lesson →":"Next word →";
+        next.disabled=true;
+        check.addEventListener("change",()=>{next.disabled=!check.checked;});
+        next.addEventListener("click",()=>{
+          if(!check.checked)return;
+          if(current<lesson.words.length-1){current++;showWord();}
+          else{showCompletion();}
+        });
+        controls.append(previous,next);
+        wordCard.append(heading,word,meaning,buildTitle,parts,build,note,pronunciation,sentence,practice,controls);
+      }
 
-      const useIt=document.createElement("section");
-      useIt.className="communication-practice";
-      const useTitle=document.createElement("h3");
-      useTitle.textContent="Use medical words in clear English";
-      const useText=document.createElement("p");
-      useText.textContent="A medical term becomes useful when you can use it in a complete sentence. Read each example aloud and notice how the term fits naturally into the sentence.";
-      const useExamples=document.createElement("ul");
-      ["The patient has gastritis.","The patient reports neuralgia.","The monitor shows tachycardia."].forEach(line=>{
-        const li=document.createElement("li");
-        li.textContent=line;
-        useExamples.appendChild(li);
-      });
-      useIt.append(useTitle,useText,useExamples);
-      content.appendChild(useIt);
+      function showCompletion(){
+        journey.replaceChildren();
+        const done=document.createElement("div");
+        done.className="journey-complete";
+        const title=document.createElement("h3");
+        title.textContent="You've completed the word journey!";
+        const message=document.createElement("p");
+        message.textContent="You have worked through "+lesson.words.length+" medical words, explored their parts, and practised pronunciation and usage. Now try the knowledge check.";
+        const restart=document.createElement("button");
+        restart.type="button";
+        restart.className="journey-previous";
+        restart.textContent="Review the first word";
+        restart.addEventListener("click",()=>{current=0;showWord();});
+        done.append(title,message,restart);
+        journey.appendChild(done);
+        quiz.hidden=false;
+        showQuestion();
+        quiz.scrollIntoView({behavior:"smooth",block:"start"});
+      }
 
-      const rule=document.createElement("aside");
-      rule.className="word-rule";
-      rule.innerHTML="<strong>Important spelling rule</strong><p>Keep the combining vowel before a suffix that begins with a consonant: cardi/o + -logy = cardiology. Usually drop it before a suffix that begins with a vowel: gastr + -itis = gastritis.</p>";
-      content.appendChild(rule);
+      const questions=lesson.questions;
+      let questionIndex=0;
+      function showQuestion(){
+        const item=questions[questionIndex];
+        questionArea.textContent="Question "+(questionIndex+1)+" of "+questions.length+": "+item.q;
+        feedback.textContent="";
+        optionsArea.replaceChildren();
+        item.options.forEach(option=>{
+          const choice=document.createElement("button");
+          choice.type="button";
+          choice.textContent=option;
+          choice.addEventListener("click",()=>{
+            if(option===item.answer){
+              feedback.textContent=item.why;
+              if(questionIndex<questions.length-1){
+                const next=document.createElement("button");
+                next.type="button";
+                next.className="next-question";
+                next.textContent="Next question →";
+                next.addEventListener("click",()=>{questionIndex++;showQuestion();});
+                optionsArea.replaceChildren(next);
+              }else{
+                feedback.textContent+=" You have completed the knowledge check!";
+              }
+            }else{
+              feedback.textContent="Not quite. Review the word clues and try again.";
+            }
+          });
+          optionsArea.appendChild(choice);
+        });
+      }
+      quiz.hidden=true;
+      showWord();
     }else{
       const list=document.createElement("div");
       list.className="term-list";
@@ -246,42 +247,36 @@ document.querySelectorAll("[data-lesson]").forEach(button=>{
         list.appendChild(item);
       });
       content.appendChild(list);
-    }
-
-    const quiz=document.querySelector(".quiz");
-    const questionArea=document.getElementById("quiz-question");
-    const optionsArea=document.getElementById("quiz-options");
-    const feedback=document.getElementById("quiz-feedback");
-    const questions=lesson.questions || [{q:lesson.question,options:lesson.options,answer:lesson.answer,why:lesson.why}];
-    let current=0;
-    function showQuestion(){
-      const item=questions[current];
-      questionArea.textContent="Question "+(current+1)+" of "+questions.length+": "+item.q;
-      feedback.textContent="";
-      optionsArea.replaceChildren();
-      item.options.forEach(option=>{
-        const choice=document.createElement("button");
-        choice.type="button";
-        choice.textContent=option;
-        choice.addEventListener("click",()=>{
-          if(option===item.answer){
-            feedback.textContent=item.why+(current<questions.length-1?" Next question is ready below.":" You have completed this practice set!");
-            if(current<questions.length-1){
-              const next=document.createElement("button");
-              next.type="button";
-              next.className="next-question";
-              next.textContent="Next question →";
-              next.addEventListener("click",()=>{current++;showQuestion();});
-              optionsArea.replaceChildren(next);
-            }
-          }else{
-            feedback.textContent="Not quite. Review the explanation above and try another answer.";
-          }
+      quiz.hidden=false;
+      const questions=lesson.questions;
+      let questionIndex=0;
+      function showSimpleQuestion(){
+        const item=questions[questionIndex];
+        questionArea.textContent="Question "+(questionIndex+1)+" of "+questions.length+": "+item.q;
+        feedback.textContent="";
+        optionsArea.replaceChildren();
+        item.options.forEach(option=>{
+          const choice=document.createElement("button");
+          choice.type="button";
+          choice.textContent=option;
+          choice.addEventListener("click",()=>{
+            if(option===item.answer){
+              feedback.textContent=item.why;
+              if(questionIndex<questions.length-1){
+                const next=document.createElement("button");
+                next.type="button";
+                next.className="next-question";
+                next.textContent="Next question →";
+                next.addEventListener("click",()=>{questionIndex++;showSimpleQuestion();});
+                optionsArea.replaceChildren(next);
+              }
+            }else{feedback.textContent="Not quite. Review the explanation and try again.";}
+          });
+          optionsArea.appendChild(choice);
         });
-        optionsArea.appendChild(choice);
-      });
+      }
+      showSimpleQuestion();
     }
-    showQuestion();
     panel.hidden=false;
     panel.scrollIntoView({behavior:"smooth",block:"start"});
   });
