@@ -78,6 +78,69 @@ document.querySelectorAll("[data-lesson]").forEach(button=>{
         block.appendChild(grid);
         content.appendChild(block);
       });
+
+      const lab=document.createElement("section");
+      lab.className="word-lab";
+      lab.setAttribute("aria-labelledby","word-lab-title");
+      const labTag=document.createElement("p");
+      labTag.className="lesson-tag";
+      labTag.textContent="INTERACTIVE WORD PLAYGROUND";
+      const labTitle=document.createElement("h3");
+      labTitle.id="word-lab-title";
+      labTitle.textContent="Play with the word parts";
+      const labIntro=document.createElement("p");
+      labIntro.textContent="Look at each medical term, find the word part that answers the clue, and see how the pieces create meaning.";
+      const labWord=document.createElement("div");
+      labWord.className="lab-word";
+      const labPrompt=document.createElement("p");
+      labPrompt.className="lab-prompt";
+      const labChoices=document.createElement("div");
+      labChoices.className="lab-choices";
+      const labFeedback=document.createElement("p");
+      labFeedback.className="lab-feedback";
+      labFeedback.setAttribute("aria-live","polite");
+      const labNext=document.createElement("button");
+      labNext.type="button";
+      labNext.className="next-question";
+      labNext.textContent="Next word →";
+      labNext.hidden=true;
+      const activities=[
+        {word:"hypoglycemia",parts:"hypo- + glyc + -emia",clue:"Which word part means sugar?",choices:["hypo-","glyc","-emia"],answer:"glyc",explain:"Exactly. glyc refers to sugar; hypo- means low, and -emia refers to a blood condition. Together, they describe a low blood glucose level."},
+        {word:"neuralgia",parts:"neur + -algia",clue:"Which word part means pain?",choices:["neur","-algia","-logy"],answer:"-algia",explain:"Correct. neur refers to a nerve, and -algia means pain. Neuralgia means nerve pain."},
+        {word:"nephrectomy",parts:"nephr + -ectomy",clue:"Which word part means kidney?",choices:["nephr","-ectomy","cardi"],answer:"nephr",explain:"That's right. nephr refers to the kidney, and -ectomy means surgical removal. Nephrectomy is the surgical removal of a kidney."}
+      ];
+      let labIndex=0;
+      function showLabActivity(){
+        const activity=activities[labIndex];
+        labWord.textContent=activity.word;
+        labPrompt.textContent=activity.clue;
+        labFeedback.textContent="";
+        labChoices.replaceChildren();
+        labNext.hidden=true;
+        activity.choices.forEach(choiceText=>{
+          const choice=document.createElement("button");
+          choice.type="button";
+          choice.textContent=choiceText;
+          choice.addEventListener("click",()=>{
+            if(choiceText===activity.answer){
+              labFeedback.textContent=activity.explain;
+              labChoices.querySelectorAll("button").forEach(button=>button.disabled=true);
+              labNext.textContent=labIndex===activities.length-1?"Start again ↻":"Next word →";
+              labNext.hidden=false;
+            }else{
+              labFeedback.textContent="Not quite. Think about the clue, then try again.";
+            }
+          });
+          labChoices.appendChild(choice);
+        });
+      }
+      labNext.addEventListener("click",()=>{
+        labIndex=(labIndex+1)%activities.length;
+        showLabActivity();
+      });
+      lab.append(labTag,labTitle,labIntro,labWord,labPrompt,labChoices,labFeedback,labNext);
+      content.appendChild(lab);
+
       const rule=document.createElement("aside");
       rule.className="word-rule";
       rule.innerHTML="<strong>Important spelling rule</strong><p>Keep the combining vowel before a suffix that begins with a consonant: cardi/o + -logy = cardiology. Usually drop it before a suffix that begins with a vowel: gastr + -itis = gastritis.</p>";
