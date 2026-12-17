@@ -134,3 +134,35 @@
 .word-visual-label{color:#214f86;font-size:15px;letter-spacing:.15px}
 .word-visual-caption{font-size:13.5px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Stronger hand-drawn sketch treatment for each individual medical illustration */
+.word-visual-image{
+  position:relative;
+  background:
+    radial-gradient(circle at 18% 20%,rgba(255,211,105,.28) 0 3px,transparent 4px),
+    radial-gradient(circle at 82% 76%,rgba(116,190,160,.24) 0 4px,transparent 5px),
+    repeating-linear-gradient(0deg,rgba(40,103,178,.025) 0 1px,transparent 1px 6px),
+    #fffdf7;
+  border:2px solid #f0dfbf;
+}
+.word-visual-image svg{
+  filter: drop-shadow(1px 2px 0 rgba(24,54,91,.10));
+}
+.word-visual-image svg g{
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.word-visual-image:before,
+.word-visual-image:after{
+  content:"";
+  position:absolute;
+  width:13px;
+  height:13px;
+  border:2px solid #e7b85c;
+  border-radius:50%;
+  opacity:.8;
+  pointer-events:none;
+}
+.word-visual-image:before{top:9px;left:11px}
+.word-visual-image:after{right:10px;bottom:9px;border-color:#82b9a5}
