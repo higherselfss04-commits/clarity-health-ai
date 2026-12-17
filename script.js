@@ -155,6 +155,7 @@ document.querySelectorAll("[data-lesson]").forEach(button=>{
       const speakingIntro=document.createElement("p");
       speakingIntro.className="speaking-intro";
       speakingIntro.textContent="Choose Listen to hear the word spoken aloud by your browser. Then repeat it slowly, notice the stressed syllable, and practise the example sentence.";
+      speaking.append(speakingTag,speakingTitle,speakingIntro);
       const soundStatus=document.createElement("p");
       soundStatus.className="sound-status";
       soundStatus.setAttribute("aria-live","polite");
@@ -209,11 +210,6 @@ document.querySelectorAll("[data-lesson]").forEach(button=>{
         card.append(word,syllables,stress,meaning,listen,sentence,practicedLabel);
         speaking.appendChild(card);
       });
-      speaking.append(speakingTag,speakingTitle,speakingIntro);
-      // Move the introduction before the cards for a clear reading order.
-      speaking.insertBefore(speakingTag,speakingTitle);
-      speaking.insertBefore(speakingTitle,speakingIntro);
-      speaking.insertBefore(speakingIntro,speaking.firstChild);
       speaking.appendChild(soundStatus);
       content.appendChild(speaking);
 
