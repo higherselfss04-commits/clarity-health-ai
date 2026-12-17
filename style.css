@@ -3,3 +3,16 @@
 /* Visual medical word builder */
 .word-builder{margin:0 0 34px;padding:27px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#fff,#edf4fc)}.builder-copy{text-align:center;max-width:620px;margin:0 auto 22px}.builder-copy h3{margin:0;color:var(--ink);font-size:23px;letter-spacing:-.6px}.builder-copy p:last-child{margin:7px 0 0;color:var(--muted);font-size:14px}.word-diagram{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap}.word-piece,.word-result{min-width:130px;padding:17px 20px;border-radius:12px;text-align:center;display:flex;flex-direction:column;gap:5px}.word-piece strong,.word-result strong{font-size:22px}.word-piece span,.word-result span{font-size:12px}.root-piece{background:#e3efff;color:#214f86;border:1px solid #c6dcf8}.suffix-piece{background:#e2f4f1;color:#17675f;border:1px solid #c5e6df}.word-result{background:#18365b;color:#fff;min-width:170px}.word-result span{color:#d8e7fa}.plus-sign,.equals-sign{font-size:24px;font-weight:800;color:var(--teal)}.builder-note{display:flex;align-items:center;justify-content:center;gap:9px;margin:21px auto 0;max-width:610px;color:var(--muted);font-size:13px;text-align:left}.note-icon{font-size:20px}.builder-note strong{color:var(--ink)}
 @media(max-width:600px){.word-builder{padding:21px 15px}.word-diagram{gap:8px}.word-piece,.word-result{min-width:105px;padding:13px 12px}.word-piece strong,.word-result strong{font-size:18px}.word-result{min-width:150px}.plus-sign,.equals-sign{font-size:19px}}
+
+/* Structured medical terminology lesson */
+.teaching-section{margin:24px 0;padding:22px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.teaching-section h3{margin:0 0 7px;color:var(--ink);font-size:19px}
+.teaching-section>p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.example-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.example-chip{display:flex;flex-direction:column;gap:4px;padding:13px;border-radius:9px;background:#edf4fc;border:1px solid #dce9f8}
+.example-chip strong{color:var(--teal);font-size:16px}
+.example-chip span{color:var(--muted);font-size:13px}
+.word-rule{padding:19px 21px;border-left:4px solid var(--teal);border-radius:8px;background:#e6f0fc}
+.word-rule strong{color:var(--ink)}
+.word-rule p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.next-question{padding:10px 15px;border:0;border-radius:8px;background:var(--teal);color:white;font:inherit;font-weight:700;cursor:pointer}
