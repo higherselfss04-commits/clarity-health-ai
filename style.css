@@ -16,3 +16,17 @@
 .word-rule strong{color:var(--ink)}
 .word-rule p{margin:5px 0 0;color:var(--muted);font-size:14px}
 .next-question{padding:10px 15px;border:0;border-radius:8px;background:var(--teal);color:white;font:inherit;font-weight:700;cursor:pointer}
+
+
+/* Interactive word playground */
+.word-lab{margin:28px 0;padding:25px;border:1px solid #cbdcf2;border-radius:14px;background:linear-gradient(145deg,#f2f7ff,#fff);text-align:center}
+.word-lab h3{margin:0;color:var(--ink);font-size:23px}
+.word-lab>p:not(.lesson-tag){max-width:620px;margin:8px auto 18px;color:var(--muted);font-size:14px}
+.lab-word{display:inline-block;margin:4px 0 10px;padding:10px 24px;border-radius:10px;background:#18365b;color:#fff;font-size:26px;font-weight:800;letter-spacing:.3px}
+.lab-prompt{margin:4px 0 13px;color:var(--ink);font-weight:750}
+.lab-choices{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.lab-choices button{min-width:90px;padding:10px 17px;border:1px solid #bfd2e9;border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-weight:750;cursor:pointer}
+.lab-choices button:hover:not(:disabled){border-color:var(--teal);background:#e6f0fc}
+.lab-choices button:disabled{opacity:.65;cursor:default}
+.lab-feedback{max-width:650px;min-height:45px;margin:14px auto 8px;color:var(--teal);font-size:14px;font-weight:650}
+@media(max-width:600px){.word-lab{padding:20px 14px}.lab-word{font-size:23px}}
