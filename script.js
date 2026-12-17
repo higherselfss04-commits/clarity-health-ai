@@ -141,6 +141,97 @@ document.querySelectorAll("[data-lesson]").forEach(button=>{
       lab.append(labTag,labTitle,labIntro,labWord,labPrompt,labChoices,labFeedback,labNext);
       content.appendChild(lab);
 
+
+      // Listen, repeat, and use the terms in a sentence.
+      const speaking=document.createElement("section");
+      speaking.className="speaking-lab";
+      speaking.setAttribute("aria-labelledby","speaking-title");
+      const speakingTag=document.createElement("p");
+      speakingTag.className="lesson-tag";
+      speakingTag.textContent="PRONUNCIATION · LISTENING · SPEAKING";
+      const speakingTitle=document.createElement("h3");
+      speakingTitle.id="speaking-title";
+      speakingTitle.textContent="Hear it. Say it. Use it.";
+      const speakingIntro=document.createElement("p");
+      speakingIntro.className="speaking-intro";
+      speakingIntro.textContent="Choose Listen to hear the word spoken aloud by your browser. Then repeat it slowly, notice the stressed syllable, and practise the example sentence.";
+      const soundStatus=document.createElement("p");
+      soundStatus.className="sound-status";
+      soundStatus.setAttribute("aria-live","polite");
+      const pronunciationWords=[
+        {word:"gastritis",parts:"gas · TRY · tis",stress:"Stress the middle syllable.",meaning:"Inflammation of the stomach.",sentence:"The report describes gastritis."},
+        {word:"hypoglycemia",parts:"hy · poh · gly · SEE · mee · uh",stress:"Stress the fourth syllable: SEE.",meaning:"A blood glucose level that is lower than normal.",sentence:"The patient has hypoglycemia."},
+        {word:"tachycardia",parts:"tak · ih · KAR · dee · uh",stress:"Stress the third syllable: KAR.",meaning:"A faster-than-normal heart rate.",sentence:"The monitor shows tachycardia."}
+      ];
+      pronunciationWords.forEach(item=>{
+        const card=document.createElement("article");
+        card.className="pronunciation-card";
+        const word=document.createElement("h4");
+        word.textContent=item.word;
+        const syllables=document.createElement("p");
+        syllables.className="syllable-guide";
+        syllables.textContent=item.parts;
+        const stress=document.createElement("p");
+        stress.className="stress-guide";
+        stress.textContent=item.stress;
+        const meaning=document.createElement("p");
+        meaning.className="pronunciation-meaning";
+        meaning.textContent=item.meaning;
+        const listen=document.createElement("button");
+        listen.type="button";
+        listen.className="listen-button";
+        listen.textContent="▶ Listen";
+        listen.setAttribute("aria-label","Listen to "+item.word);
+        listen.addEventListener("click",()=>{
+          if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
+            soundStatus.textContent="Audio playback is not supported in this browser. You can still use the syllable guide to practise.";
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const utterance=new SpeechSynthesisUtterance(item.word);
+          utterance.lang="en-CA";
+          utterance.rate=0.82;
+          utterance.onstart=()=>{soundStatus.textContent="Playing "+item.word+"… Listen, then repeat it aloud.";};
+          utterance.onend=()=>{soundStatus.textContent="Your turn: repeat "+item.word+" aloud.";};
+          utterance.onerror=()=>{soundStatus.textContent="The browser could not play the audio. Check your device sound settings or try another browser.";};
+          window.speechSynthesis.speak(utterance);
+        });
+        const sentence=document.createElement("p");
+        sentence.className="practice-sentence";
+        sentence.textContent="Try this sentence: “"+item.sentence+"”";
+        const practicedLabel=document.createElement("label");
+        practicedLabel.className="practised-check";
+        const practiced=document.createElement("input");
+        practiced.type="checkbox";
+        const practicedText=document.createElement("span");
+        practicedText.textContent="I listened and practised saying this word";
+        practicedLabel.append(practiced,practicedText);
+        card.append(word,syllables,stress,meaning,listen,sentence,practicedLabel);
+        speaking.appendChild(card);
+      });
+      speaking.append(speakingTag,speakingTitle,speakingIntro);
+      // Move the introduction before the cards for a clear reading order.
+      speaking.insertBefore(speakingTag,speakingTitle);
+      speaking.insertBefore(speakingTitle,speakingIntro);
+      speaking.insertBefore(speakingIntro,speaking.firstChild);
+      speaking.appendChild(soundStatus);
+      content.appendChild(speaking);
+
+      const useIt=document.createElement("section");
+      useIt.className="communication-practice";
+      const useTitle=document.createElement("h3");
+      useTitle.textContent="Use medical words in clear English";
+      const useText=document.createElement("p");
+      useText.textContent="A medical term becomes useful when you can use it in a complete sentence. Read each example aloud and notice how the term fits naturally into the sentence.";
+      const useExamples=document.createElement("ul");
+      ["The patient has gastritis.","The patient reports neuralgia.","The monitor shows tachycardia."].forEach(line=>{
+        const li=document.createElement("li");
+        li.textContent=line;
+        useExamples.appendChild(li);
+      });
+      useIt.append(useTitle,useText,useExamples);
+      content.appendChild(useIt);
+
       const rule=document.createElement("aside");
       rule.className="word-rule";
       rule.innerHTML="<strong>Important spelling rule</strong><p>Keep the combining vowel before a suffix that begins with a consonant: cardi/o + -logy = cardiology. Usually drop it before a suffix that begins with a vowel: gastr + -itis = gastritis.</p>";
