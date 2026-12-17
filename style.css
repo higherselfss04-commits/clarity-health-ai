@@ -110,3 +110,27 @@
 .word-visual-image svg{display:block;width:100%;max-width:220px;height:auto}
 .word-visual-caption{margin:0;color:#62758b;font-size:13px;line-height:1.5}
 @media(max-width:650px){.word-visual{grid-template-columns:1fr;gap:8px;text-align:center;padding:14px}.word-visual-image{min-height:110px}.word-visual-caption{max-width:420px;margin:0 auto}}
+
+
+/* Colourful sketchbook treatment for the hand-drawn lesson illustrations */
+.word-visual{
+  position:relative;
+  overflow:hidden;
+  border:2px dashed #9bbde5;
+  border-radius:20px 16px 22px 15px;
+  background:
+    radial-gradient(circle at 12% 18%,#fff3c9 0 5px,transparent 6px),
+    radial-gradient(circle at 88% 82%,#dff4e8 0 7px,transparent 8px),
+    linear-gradient(135deg,#f2f8ff 0%,#fffaf0 52%,#f5f0ff 100%);
+  box-shadow:3px 4px 0 #dce9f8;
+}
+.word-visual-image{
+  background:rgba(255,255,255,.82);
+  border:2px solid #e3edf8;
+  border-radius:48% 42% 46% 40% / 42% 48% 40% 46%;
+  padding:8px;
+}
+.word-visual-image svg{overflow:visible}
+.word-visual-label{color:#214f86;font-size:15px;letter-spacing:.15px}
+.word-visual-caption{font-size:13.5px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
