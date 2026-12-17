@@ -50,3 +50,45 @@
 .communication-practice ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding:0;list-style:none}
 .communication-practice li{padding:13px;border-radius:9px;background:#edf4fc;color:var(--ink);font-size:14px;font-weight:650}
 @media(max-width:600px){.speaking-lab{padding:20px 14px}.pronunciation-card{grid-template-columns:1fr}.pronunciation-card h4,.syllable-guide,.stress-guide,.pronunciation-meaning,.practice-sentence,.practised-check{grid-column:1}.listen-button{grid-column:1;grid-row:auto;justify-self:start;margin-top:7px}}
+
+
+/* One-word-at-a-time guided learning journey */
+.word-preview{margin:0 0 30px;padding:20px;border-radius:14px;background:#edf4fc;border:1px solid #dce9f8}
+.word-preview>.lesson-tag{margin:0 0 12px}
+.preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.preview-word{display:flex;flex-direction:column;gap:5px;padding:16px;border-radius:10px;background:#fff;border:1px solid #dce6f2}
+.preview-word strong{font-size:18px;color:#2867b2}
+.preview-word span{font-size:12px;color:#62758b}
+.word-journey{margin:20px 0}
+.journey-progress-text{margin:0 0 8px;color:#2867b2;font-size:11px;font-weight:850;letter-spacing:1.4px}
+.journey-progress-track{height:8px;overflow:hidden;border-radius:99px;background:#e6f0fc}
+.journey-progress-track span{display:block;height:100%;border-radius:99px;background:#2867b2;transition:width .2s}
+.journey-word-card{margin-top:20px;padding:26px;border:1px solid #dce6f2;border-radius:15px;background:linear-gradient(150deg,#fff,#f7faff)}
+.journey-word-card>.lesson-tag{margin:0 0 5px}
+.journey-word{margin:0;color:#18365b;font-size:clamp(32px,5vw,44px);letter-spacing:-1px}
+.journey-meaning{margin:5px 0 22px;color:#62758b;font-size:17px}
+.journey-word-card h4{margin:18px 0 10px;color:#18365b;font-size:16px}
+.journey-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.journey-part{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid #dce9f8;border-radius:10px;background:#edf4fc}
+.journey-part strong{color:#2867b2;font-size:18px}
+.journey-part span{color:#62758b;font-size:13px}
+.journey-build{margin:15px 0 7px;padding:12px 15px;border-radius:9px;background:#18365b;color:#fff;font-weight:750}
+.journey-note{margin:0;color:#62758b;font-size:13px}
+.journey-pronunciation,.journey-sentence{margin-top:20px;padding:18px;border:1px solid #dce6f2;border-radius:11px;background:#fff}
+.journey-pronunciation h4,.journey-sentence h4{margin:0 0 8px}
+.journey-syllables{margin:0;color:#2867b2;font-size:20px;font-weight:850;letter-spacing:1px}
+.journey-pronunciation>p:not(.journey-syllables):not(.sound-status){margin:5px 0 12px;color:#62758b;font-size:13px}
+.journey-pronunciation .listen-button{margin:4px 0}
+.journey-sentence p{margin:0;color:#62758b}
+.journey-check{display:flex;align-items:flex-start;gap:10px;margin:20px 0;padding:15px;border-radius:10px;background:#e6f0fc;color:#18365b;font-weight:650;font-size:14px;cursor:pointer}
+.journey-check input{width:18px;height:18px;margin-top:2px;accent-color:#2867b2}
+.journey-controls{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.journey-previous,.journey-next{padding:11px 18px;border:1px solid #cbd9ea;border-radius:9px;background:#fff;color:#18365b;font:inherit;font-weight:750;cursor:pointer}
+.journey-next{border-color:#2867b2;background:#2867b2;color:#fff}
+.journey-next:disabled{border-color:#cbd9ea;background:#dce6f2;color:#7b8da3;cursor:not-allowed}
+.journey-previous:disabled{opacity:.45;cursor:not-allowed}
+.journey-complete{padding:30px;border:1px solid #cbdcf2;border-radius:14px;background:#edf4fc;text-align:center}
+.journey-complete h3{margin:0;color:#18365b;font-size:25px}
+.journey-complete p{max-width:620px;margin:10px auto 20px;color:#62758b}
+.quiz[hidden]{display:none}
+@media(max-width:650px){.preview-grid{grid-template-columns:1fr}.journey-word-card{padding:20px 16px}.journey-controls{flex-direction:column-reverse}.journey-controls button{width:100%}}
