@@ -36,7 +36,9 @@ const lessons={
       {word:"bradycardia",say:"bray · dih · KAR · dee · uh",stress:"Stress the syllable KAR.",meaning:"A slower-than-normal heart rate.",parts:[["brady-","prefix — slow"],["cardi","word root — heart"],["-ia","suffix — condition"]],build:"brady- + cardi + -ia → bradycardia",note:"A prefix can describe the speed or state associated with the root.",sentence:"The monitor shows bradycardia."},
       {word:"tachycardia",say:"tak · ih · KAR · dee · uh",stress:"Stress the syllable KAR.",meaning:"A faster-than-normal heart rate.",parts:[["tachy-","prefix — fast"],["cardi","word root — heart"],["-ia","suffix — condition"]],build:"tachy- + cardi + -ia → tachycardia",note:"Compare brady- (slow) with tachy- (fast). The prefix changes the meaning.",sentence:"The monitor shows tachycardia."},
       {word:"nephrology",say:"neh · FROL · uh · jee",stress:"Stress the syllable FROL.",meaning:"The medical specialty concerned with the kidneys.",parts:[["nephr/o","combining form — kidney"],["-logy","suffix — study of"]],build:"nephr/o + -logy → nephrology",note:"The combining vowel o is retained before the consonant l in -logy.",sentence:"Nephrology focuses on kidney health."},
-      {word:"nephrectomy",say:"neh · FREK · tuh · mee",stress:"Stress the syllable FREK.",meaning:"Surgical removal of a kidney.",parts:[["nephr","word root — kidney"],["-ectomy","suffix — surgical removal"]],build:"nephr + -ectomy → nephrectomy",note:"The suffix -ectomy names a surgical removal procedure.",sentence:"The term nephrectomy refers to surgical removal of a kidney."}
+      {word:"dermatitis",say:"dur · muh · TY · tis",stress:"Stress the third syllable: TY.",meaning:"Inflammation of the skin.",parts:[["dermat","word root — skin"],["-itis","suffix — inflammation"]],build:"dermat + -itis → dermatitis",note:"The root dermat refers to skin; -itis means inflammation.",sentence:"The clinician documented dermatitis.",check:{q:"Which body part does dermat refer to?",options:["Skin","Kidney","Liver"],answer:"Skin",why:"Correct. Dermat is the word root meaning skin."}},
+      {word:"hepatitis",say:"hep · uh · TY · tis",stress:"Stress the third syllable: TY.",meaning:"Inflammation of the liver.",parts:[["hepat","word root — liver"],["-itis","suffix — inflammation"]],build:"hepat + -itis → hepatitis",note:"The root hepat refers to the liver; -itis means inflammation.",sentence:"The term hepatitis describes inflammation of the liver.",check:{q:"What does hepat mean?",options:["Heart","Liver","Nerve"],answer:"Liver",why:"That's right. Hepat is the word root meaning liver."}},
+      {word:"nephrectomy",say:"neh · FREK · tuh · mee",stress:"Stress the syllable FREK.",meaning:"Surgical removal of a kidney.",parts:[["nephr","word root — kidney"],["-ectomy","suffix — surgical removal"]],build:"nephr + -ectomy → nephrectomy",note:"The suffix -ectomy names a surgical removal procedure.",sentence:"The term nephrectomy refers to surgical removal of a kidney.",check:{q:"What does -ectomy mean?",options:["Inflammation","Surgical removal","Study of"],answer:"Surgical removal",why:"Correct. The suffix -ectomy means surgical removal."}}
     ],
     questions:[
       {q:"In gastritis, what does the root gastr mean?",options:["Heart","Stomach","Nerve"],answer:"Stomach",why:"Correct. Gastr is the root meaning stomach."},
@@ -150,6 +152,37 @@ document.querySelectorAll("[data-lesson]").forEach(button=>{
         const sentenceText=document.createElement("p");
         sentenceText.textContent="“"+item.sentence+"”";
         sentence.append(sentenceTitle,sentenceText);
+
+        const checkpoint=document.createElement("section");
+        checkpoint.className="journey-checkpoint";
+        const checkpointTitle=document.createElement("h4");
+        checkpointTitle.textContent="Check your understanding";
+        const checkpointQuestion=document.createElement("p");
+        checkpointQuestion.className="checkpoint-question";
+        checkpointQuestion.textContent=item.check.q;
+        const checkpointChoices=document.createElement("div");
+        checkpointChoices.className="checkpoint-choices";
+        const checkpointFeedback=document.createElement("p");
+        checkpointFeedback.className="checkpoint-feedback";
+        let checkpointPassed=false;
+        item.check.options.forEach(option=>{
+          const answer=document.createElement("button");
+          answer.type="button";
+          answer.textContent=option;
+          answer.addEventListener("click",()=>{
+            if(option===item.check.answer){
+              checkpointPassed=true;
+              checkpointFeedback.textContent=item.check.why;
+              checkpointChoices.querySelectorAll("button").forEach(button=>button.disabled=true);
+              updateNextState();
+            }else{
+              checkpointFeedback.textContent="Not quite. Revisit the word parts and try again.";
+            }
+          });
+          checkpointChoices.appendChild(answer);
+        });
+        checkpoint.append(checkpointTitle,checkpointQuestion,checkpointChoices,checkpointFeedback);
+
         const practice=document.createElement("label");
         practice.className="journey-check";
         const check=document.createElement("input");
@@ -170,14 +203,15 @@ document.querySelectorAll("[data-lesson]").forEach(button=>{
         next.className="journey-next";
         next.textContent=current===lesson.words.length-1?"Finish lesson →":"Next word →";
         next.disabled=true;
-        check.addEventListener("change",()=>{next.disabled=!check.checked;});
+        function updateNextState(){next.disabled=!(check.checked && checkpointPassed);}
+        check.addEventListener("change",updateNextState);
         next.addEventListener("click",()=>{
           if(!check.checked)return;
           if(current<lesson.words.length-1){current++;showWord();}
           else{showCompletion();}
         });
         controls.append(previous,next);
-        wordCard.append(heading,word,meaning,buildTitle,parts,build,note,pronunciation,sentence,practice,controls);
+        wordCard.append(heading,word,meaning,buildTitle,parts,build,note,pronunciation,sentence,checkpoint,practice,controls);
       }
 
       function showCompletion(){
