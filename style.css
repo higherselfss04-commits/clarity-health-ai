@@ -92,3 +92,13 @@
 .journey-complete p{max-width:620px;margin:10px auto 20px;color:#62758b}
 .quiz[hidden]{display:none}
 @media(max-width:650px){.preview-grid{grid-template-columns:1fr}.journey-word-card{padding:20px 16px}.journey-controls{flex-direction:column-reverse}.journey-controls button{width:100%}}
+
+/* Per-word mastery checkpoint */
+.journey-checkpoint{margin-top:20px;padding:18px;border:1px solid #cbdcf2;border-radius:11px;background:#edf4fc}
+.journey-checkpoint h4{margin:0 0 6px;color:#18365b}
+.checkpoint-question{margin:0 0 12px;color:#18365b;font-weight:700}
+.checkpoint-choices{display:flex;flex-wrap:wrap;gap:9px}
+.checkpoint-choices button{padding:9px 13px;border:1px solid #cbd9ea;border-radius:8px;background:#fff;color:#18365b;font:inherit;cursor:pointer}
+.checkpoint-choices button:hover:not(:disabled){border-color:#2867b2;background:#f6f9fd}
+.checkpoint-choices button:disabled{opacity:.65;cursor:default}
+.checkpoint-feedback{min-height:20px;margin:10px 0 0;color:#2867b2;font-size:13px;font-weight:700}
